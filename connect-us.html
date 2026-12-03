@@ -586,6 +586,8 @@
     .appt-form label { font-size: 10px; margin-bottom: 4px; }
     .appt-form input, .appt-form textarea { font-size: 13.5px; padding: 7px 9px; }
     .appt-form textarea { min-height: 52px; }
+    .appt-dt { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+    .appt-form select { font-size: 13.5px; padding: 7px 9px; }
     .appt-submit { padding: 10px 14px; font-size: 12px; }
     .appt-msg { font-size: 12.5px; padding: 8px 10px; }
     .appt-or { margin: 14px 0 8px; font-size: 10px; }
@@ -1016,8 +1018,22 @@
         <input type="email" id="ap_email" autocomplete="email" maxlength="150" />
       </div>
       <div class="full">
-        <label for="ap_time">Preferred date and time *</label>
-        <input type="datetime-local" id="ap_time" />
+        <label for="ap_date">Preferred date and time *</label>
+        <div class="appt-dt">
+          <input type="date" id="ap_date" aria-label="Preferred date" />
+          <select id="ap_time" aria-label="Preferred time">
+            <option value=""></option>
+            <option value="10">10 AM</option>
+            <option value="11">11 AM</option>
+            <option value="12">12 PM</option>
+            <option value="13">1 PM</option>
+            <option value="14">2 PM</option>
+            <option value="15">3 PM</option>
+            <option value="16">4 PM</option>
+            <option value="17">5 PM</option>
+            <option value="18">6 PM</option>
+          </select>
+        </div>
       </div>
       <div class="full">
         <label for="ap_msg">What is it about? *</label>
@@ -1100,9 +1116,9 @@
   const apptClose = document.getElementById('apptClose');
 
   apptBtn.addEventListener('click', () => {
-    // Earliest choice is now (local time)
+    // Earliest date is today
     const n = new Date(), p2 = v => String(v).padStart(2, '0');
-    document.getElementById('ap_time').min = n.getFullYear() + '-' + p2(n.getMonth() + 1) + '-' + p2(n.getDate()) + 'T' + p2(n.getHours()) + ':' + p2(n.getMinutes());
+    document.getElementById('ap_date').min = n.getFullYear() + '-' + p2(n.getMonth() + 1) + '-' + p2(n.getDate());
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.setAttribute('open', '');
   });
@@ -1118,7 +1134,7 @@
 
   function apptStatus(text, kind) {
     apptMsg.textContent = text;
-    apptMsg.className = 'appt-msg' + (text ? ' show ' + kind : '');
+    apptMsg.className = 'full appt-msg' + (text ? ' show ' + kind : '');
   }
 
   apptForm.addEventListener('submit', async e => {
@@ -1132,7 +1148,7 @@
       name: f('ap_name').value.trim().replace(/\s+/g, ' '),
       mobile: f('ap_mobile').value.replace(/\D/g, ''),
       email: f('ap_email').value.trim().toLowerCase(),
-      datetime: f('ap_time').value,
+      datetime: (f('ap_date').value && f('ap_time').value) ? f('ap_date').value + 'T' + f('ap_time').value + ':00' : '',
       message: f('ap_msg').value.trim()
     };
 
@@ -1140,7 +1156,8 @@
     if (data.name.length < 2) return fail('ap_name', 'Please enter your full name.');
     if (!/^[6-9]\d{9}$/.test(data.mobile)) return fail('ap_mobile', 'Please enter a valid 10-digit mobile number.');
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(data.email)) return fail('ap_email', 'Please enter a valid email ID.');
-    if (!data.datetime) return fail('ap_time', 'Please choose your preferred date and time.');
+    if (!f('ap_date').value) return fail('ap_date', 'Please choose your preferred date.');
+    if (!f('ap_time').value) return fail('ap_time', 'Please choose your preferred time.');
     if (new Date(data.datetime) < new Date()) return fail('ap_time', 'Please choose a date and time in the future.');
     if (!data.message) return fail('ap_msg', 'Please tell us what it is about.');
 

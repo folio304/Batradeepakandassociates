@@ -17,7 +17,6 @@
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0D7XWQZYL6"></script>
   <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -1081,5 +1080,9 @@ The information provided on this website should not be construed as professional
       openModal('serviceModal');
     }
   </script>
+<script>
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+</script>
 </body>
 </html>

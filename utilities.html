@@ -841,7 +841,7 @@
       <strong>official Income Tax Calculator</strong> on the Income Tax Department's e-filing portal. It is maintained by the 
       Government of India and always reflects the latest slabs, surcharges, and rebates.
     </p>
-    <a class="btn-redirect" href="https://www.incometaxindia.gov.in/income-tax-calculator" target="_blank" rel="noopener noreferrer">
+    <a class="btn-redirect" href="https://www.incometax.gov.in/iec/foportal/income-tax-calculator" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg>Open the Income Tax Calculator
     </a>
     <p style="font-family:'Arial',sans-serif;font-size:11px;color:var(--muted);margin-top:16px;">Opens in a new tab on incometax.gov.in — the official portal of the Income Tax Department, Government of India.</p>
@@ -1507,7 +1507,6 @@ const REGULAR_MONTHLY = [
   { due:'7th of every month',  compliance:'ECB-2 Return — External Commercial Borrowings (for preceding month)', applicable:'Entities with outstanding External Commercial Borrowings (RBI / FEMA)' },
   { due:'15th of every month', compliance:'ESIC Payment & PF Payment (for preceding month)', applicable:'All employers registered under the ESI Act & EPF Act' },
   { due:'15th of every month', compliance:'PTRC (Maharashtra) — Professional Tax Payment (for preceding month)', applicable:'Employers registered under Maharashtra Professional Tax' },
-  { due:'7th of every month',  compliance:'Equalisation Levy — Specified Digital Services & E-commerce Transactions (for preceding month)', applicable:'E-commerce operators / payers of specified digital services' },
   { due:'5th of every month',  compliance:'SEZ — Monthly Performance Report (MPR)', applicable:'Entities/units located in Special Economic Zones (SEZ)' },
   { due:'10th of every month', compliance:'NBS-ALM1 — Monthly Asset Liability Management Return', applicable:'NBFC-ND-SI (Systemically Important Non-Deposit NBFCs)' },
   { due:'7th of every month',  compliance:'NBS-6 (Monthly) — Deposit-taking NBFCs / Monthly Return on Important Financial Parameters', applicable:'Deposit-taking NBFCs; Non-deposit NBFCs (asset size ≥ ₹100 cr)' },
@@ -1830,7 +1829,7 @@ function calcAge() {
   let taxNote = '';
   if (years >= 80) taxNote = 'Super Senior Citizen — Exempt up to ₹5,00,000 (Old Regime).';
   else if (years >= 60) taxNote = 'Senior Citizen — Exempt up to ₹3,00,000 (Old Regime).';
-  else taxNote = 'Individual — Standard exemption ₹2,50,000 (Old Regime).';
+  else taxNote = 'Individual — Basic exemption limit ₹2,50,000 (Old Regime).';
 
   document.getElementById('age-note').textContent = taxNote;
   document.getElementById('age-result').classList.add('show');

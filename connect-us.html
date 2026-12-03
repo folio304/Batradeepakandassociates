@@ -502,7 +502,9 @@
     dialog.appt {
       border: none; padding: 0;
       background: transparent;
-      max-width: 460px; width: calc(100% - 32px);
+      margin: auto;
+      max-width: 400px; width: calc(100% - 24px);
+      max-height: calc(100vh - 24px); overflow-y: auto;
     }
     dialog.appt::backdrop { background: rgba(27,27,25,.62); }
     .appt-box {
@@ -531,9 +533,67 @@
       transition: border-color .18s, background .18s;
     }
     .contact-btn:hover { border-color: var(--accent); background: var(--accent-wash); }
-    .contact-btn:last-child { margin-bottom: 0; }
+    .contact-btn:last-of-type { margin-bottom: 0; }
     .cb-label { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
     .cb-value { font-size: 14px; color: var(--ink-2); margin-top: 3px; }
+
+    /* ── Appointment form ── */
+    .appt-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+    .appt-form .full { grid-column: 1 / -1; }
+    .appt-form label {
+      display: block; margin-bottom: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--ink);
+    }
+    .appt-form input, .appt-form select, .appt-form textarea {
+      width: 100%; font-family: inherit; font-size: 14px; color: var(--ink);
+      background: var(--white); border: 1px solid var(--line-2);
+      padding: 10px 11px; border-radius: 0;
+      transition: border-color .18s, box-shadow .18s;
+    }
+    .appt-form textarea { min-height: 76px; resize: vertical; line-height: 1.55; }
+    .appt-form input:focus, .appt-form select:focus, .appt-form textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-wash);
+    }
+    .appt-form .bad { border-color: #96271F; background: #F8E9E7; }
+    .appt-submit {
+      width: 100%;
+      font-family: inherit; font-size: 12.5px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--white); background: var(--accent);
+      border: 1px solid var(--accent); padding: 13px 18px; cursor: pointer;
+      transition: background .2s, border-color .2s;
+    }
+    .appt-submit:hover { background: var(--ink); border-color: var(--ink); }
+    .appt-submit:disabled { opacity: .6; cursor: not-allowed; }
+    .appt-msg { display: none; font-size: 13.5px; line-height: 1.6; padding: 11px 13px; border-left: 3px solid; }
+    .appt-msg.show { display: block; }
+    .appt-msg.err { border-color: #96271F; background: #F8E9E7; color: #96271F; }
+    .appt-msg.ok  { border-color: #1F5134; background: #E8F0EA; color: #1F5134; }
+    .appt-or {
+      display: flex; align-items: center; gap: 12px;
+      margin: 22px 0 14px;
+      font-size: 11px; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--ink-3);
+    }
+    .appt-or::before, .appt-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+    /* Compact pop-up */
+    .appt-box { padding: 18px 18px 16px; }
+    .appt-close { top: 10px; right: 10px; width: 28px; height: 28px; font-size: 14px; }
+    .appt-box h3 { font-size: 16.5px; margin-bottom: 3px; padding-right: 34px; }
+    .appt-box .sub { font-size: 12.5px; margin-bottom: 12px; }
+    .appt-form { gap: 8px 10px; }
+    .appt-form label { font-size: 10px; margin-bottom: 4px; }
+    .appt-form input, .appt-form textarea { font-size: 13.5px; padding: 7px 9px; }
+    .appt-form textarea { min-height: 52px; }
+    .appt-submit { padding: 10px 14px; font-size: 12px; }
+    .appt-msg { font-size: 12.5px; padding: 8px 10px; }
+    .appt-or { margin: 14px 0 8px; font-size: 10px; }
+    .appt-box .contact-btn { padding: 7px 10px; gap: 10px; margin-bottom: 6px; }
+    .appt-box .contact-btn .ico-sm { width: 30px; height: 30px; }
+    .appt-box .contact-btn .ico-sm svg { width: 16px; height: 16px; }
+    .appt-box .cb-label { font-size: 10px; }
+    .appt-box .cb-value { font-size: 13px; margin-top: 1px; }
 
     /* ══════════════════════════════════════════════════════════
        FOOTER — compact bar
@@ -940,7 +1000,34 @@
   <div class="appt-box">
     <button class="appt-close" id="apptClose" aria-label="Close">&#10005;</button>
     <h3 id="apptTitle">Book an appointment</h3>
-    <p class="sub">Choose how you would like to reach us.</p>
+    <p class="sub">Fill in your details and we will call you to confirm a time.</p>
+
+    <form class="appt-form" id="apptForm" novalidate>
+      <div class="full">
+        <label for="ap_name">Full name *</label>
+        <input type="text" id="ap_name" autocomplete="name" maxlength="100" />
+      </div>
+      <div>
+        <label for="ap_mobile">Mobile number *</label>
+        <input type="tel" id="ap_mobile" autocomplete="tel-national" inputmode="numeric" maxlength="10" />
+      </div>
+      <div>
+        <label for="ap_email">Email ID *</label>
+        <input type="email" id="ap_email" autocomplete="email" maxlength="150" />
+      </div>
+      <div class="full">
+        <label for="ap_time">Preferred date and time *</label>
+        <input type="datetime-local" id="ap_time" />
+      </div>
+      <div class="full">
+        <label for="ap_msg">What is it about? *</label>
+        <textarea id="ap_msg" maxlength="1000"></textarea>
+      </div>
+      <div class="full appt-msg" id="apptMsg" role="alert"></div>
+      <div class="full"><button type="submit" class="appt-submit" id="apptSubmit">Request appointment</button></div>
+    </form>
+
+    <div class="appt-or">Or reach us directly</div>
 
     <a class="contact-btn" href="tel:+917828780780">
       <span class="ico ico-sm" aria-hidden="true">
@@ -1013,10 +1100,71 @@
   const apptClose = document.getElementById('apptClose');
 
   apptBtn.addEventListener('click', () => {
+    // Earliest choice is now (local time)
+    const n = new Date(), p2 = v => String(v).padStart(2, '0');
+    document.getElementById('ap_time').min = n.getFullYear() + '-' + p2(n.getMonth() + 1) + '-' + p2(n.getDate()) + 'T' + p2(n.getHours()) + ':' + p2(n.getMinutes());
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.setAttribute('open', '');
   });
   apptClose.addEventListener('click', () => dlg.close());
+
+  /* ── Appointment form ──
+     Paste the Apps Script web app URL below once the script is updated.
+     While it is empty, the form runs as a sample and sends nothing. */
+  const APPT_SCRIPT_URL = '';
+  const apptForm = document.getElementById('apptForm');
+  const apptMsg = document.getElementById('apptMsg');
+  const apptSubmit = document.getElementById('apptSubmit');
+
+  function apptStatus(text, kind) {
+    apptMsg.textContent = text;
+    apptMsg.className = 'appt-msg' + (text ? ' show ' + kind : '');
+  }
+
+  apptForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    apptForm.querySelectorAll('.bad').forEach(el => el.classList.remove('bad'));
+    apptStatus('', '');
+
+    const f = id => document.getElementById(id);
+    const data = {
+      formType: 'appointment',
+      name: f('ap_name').value.trim().replace(/\s+/g, ' '),
+      mobile: f('ap_mobile').value.replace(/\D/g, ''),
+      email: f('ap_email').value.trim().toLowerCase(),
+      datetime: f('ap_time').value,
+      message: f('ap_msg').value.trim()
+    };
+
+    const fail = (id, text) => { f(id).classList.add('bad'); f(id).focus(); apptStatus(text, 'err'); };
+    if (data.name.length < 2) return fail('ap_name', 'Please enter your full name.');
+    if (!/^[6-9]\d{9}$/.test(data.mobile)) return fail('ap_mobile', 'Please enter a valid 10-digit mobile number.');
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(data.email)) return fail('ap_email', 'Please enter a valid email ID.');
+    if (!data.datetime) return fail('ap_time', 'Please choose your preferred date and time.');
+    if (new Date(data.datetime) < new Date()) return fail('ap_time', 'Please choose a date and time in the future.');
+    if (!data.message) return fail('ap_msg', 'Please tell us what it is about.');
+
+    if (!APPT_SCRIPT_URL) {
+      apptStatus('Sample only — the form is not connected yet, so nothing was sent. When live, this request will be emailed to us and we will call you on +91 ' + data.mobile + ' to confirm.', 'ok');
+      return;
+    }
+
+    apptSubmit.disabled = true;
+    apptSubmit.textContent = 'Sending…';
+    try {
+      const res = await fetch(APPT_SCRIPT_URL, { method: 'POST', body: JSON.stringify(data) });
+      const out = JSON.parse(await res.text());
+      if (!out || out.status !== 'success') throw new Error('server');
+      apptForm.reset();
+      apptStatus('Thank you, ' + data.name + '. We have received your request and will call you to confirm the appointment.', 'ok');
+      if (typeof gtag === 'function') gtag('event', 'appointment_request');
+    } catch (err) {
+      apptStatus('We could not send your request right now. Please call or WhatsApp us on +91 78287 80780.', 'err');
+    } finally {
+      apptSubmit.disabled = false;
+      apptSubmit.textContent = 'Request appointment';
+    }
+  });
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
   /* ── Office map pins ──

@@ -596,6 +596,90 @@
       .hiring-bell svg, .hiring-bell::after { animation: none; }
       .hiring-bell::after { opacity: 0; }
     }
+  
+    /* ══════════════════════════════════════════════════════════
+       APPOINTMENT POP-UP — same as the Connect Us page
+       ══════════════════════════════════════════════════════════ */
+    dialog.ap-dlg:not([open]) { display: none; }
+    dialog.ap-dlg {
+      border: none; padding: 0; background: transparent;
+      margin: auto;
+      max-width: 400px; width: calc(100% - 24px);
+      max-height: calc(100vh - 24px); overflow-y: auto;
+      font-family: Verdana, Geneva, "DejaVu Sans", sans-serif;
+    }
+    dialog.ap-dlg::backdrop { background: rgba(27,27,25,.62); }
+    .ap-box {
+      position: relative;
+      background: #fff;
+      border-top: 3px solid #6E2436;
+      padding: 18px 18px 16px;
+      box-shadow: 0 20px 50px rgba(27,27,25,.3);
+      color: #33332F; text-align: left;
+    }
+    .ap-close {
+      position: absolute; top: 10px; right: 10px;
+      width: 28px; height: 28px;
+      border: 1px solid rgba(27,27,25,.24); background: #fff; color: #1B1B19;
+      cursor: pointer; font-size: 14px; line-height: 1; font-family: inherit;
+    }
+    .ap-close:hover { background: #6E2436; color: #fff; border-color: #6E2436; }
+    .ap-box h3 { font-size: 16.5px; font-weight: 700; color: #1B1B19; margin: 0 0 3px; padding-right: 34px; line-height: 1.3; }
+    .ap-sub { font-size: 12.5px; color: #5A5A54; margin: 0 0 12px; line-height: 1.5; }
+    .ap-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; margin: 0; }
+    .ap-form .ap-full { grid-column: 1 / -1; }
+    .ap-form label {
+      display: block; margin: 0 0 4px;
+      font-size: 10px; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; color: #1B1B19;
+    }
+    .ap-form input, .ap-form select, .ap-form textarea {
+      display: block; width: 100%; box-sizing: border-box;
+      font-family: inherit; font-size: 13.5px; color: #1B1B19;
+      background: #fff; border: 1px solid rgba(27,27,25,.24);
+      padding: 7px 9px; border-radius: 0; margin: 0;
+      transition: border-color .18s, box-shadow .18s;
+    }
+    .ap-form textarea { min-height: 52px; resize: vertical; line-height: 1.55; }
+    .ap-form input:focus, .ap-form select:focus, .ap-form textarea:focus {
+      outline: none; border-color: #6E2436; box-shadow: 0 0 0 3px rgba(110,36,54,.07);
+    }
+    .ap-form .ap-bad { border-color: #96271F; background: #F8E9E7; }
+    .ap-dt { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+    .ap-submit {
+      width: 100%; font-family: inherit; font-size: 12px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: #fff; background: #6E2436; border: 1px solid #6E2436;
+      padding: 10px 14px; cursor: pointer; transition: background .2s, border-color .2s;
+    }
+    .ap-submit:hover { background: #1B1B19; border-color: #1B1B19; }
+    .ap-submit:disabled { opacity: .6; cursor: not-allowed; }
+    .ap-msg { display: none; font-size: 12.5px; line-height: 1.6; padding: 8px 10px; border-left: 3px solid; }
+    .ap-msg.show { display: block; }
+    .ap-msg.err { border-color: #96271F; background: #F8E9E7; color: #96271F; }
+    .ap-msg.ok  { border-color: #1F5134; background: #E8F0EA; color: #1F5134; }
+    .ap-note { font-size: 11px; color: #5A5A54; line-height: 1.5; margin: 0; }
+    .ap-note a { color: #6E2436; }
+    .ap-or {
+      display: flex; align-items: center; gap: 12px; margin: 14px 0 8px;
+      font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5A5A54;
+    }
+    .ap-or::before, .ap-or::after { content: ''; flex: 1; height: 1px; background: rgba(27,27,25,.14); }
+    .ap-link {
+      display: flex; align-items: center; gap: 10px;
+      border: 1px solid rgba(27,27,25,.14); padding: 7px 10px; margin-bottom: 6px;
+      text-decoration: none; color: #1B1B19; transition: border-color .18s, background .18s;
+    }
+    .ap-link:last-child { margin-bottom: 0; }
+    .ap-link:hover { border-color: #6E2436; background: rgba(110,36,54,.07); }
+    .ap-ico {
+      flex-shrink: 0; width: 30px; height: 30px;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(110,36,54,.26); background: rgba(110,36,54,.07); color: #6E2436;
+    }
+    .ap-ico svg { width: 16px; height: 16px; display: block; }
+    .ap-lbl { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #6E2436; }
+    .ap-val { display: block; font-size: 13px; color: #33332F; margin-top: 1px; }
   </style>
 </head>
 <body>
@@ -646,7 +730,7 @@
       <img src="assets/hero_bg_3.jpg" alt="Batra Deepak &amp; Associates" class="hero-photo" />
     </div>
     <div class="hero-cta fade-up">
-      <button class="btn-primary" onclick="openModal('contactModal')">Book Appointment</button>
+      <button class="btn-primary" onclick="openAppointment()">Book Appointment</button>
       <a href="#services" class="btn-outline">Our Services ↓</a>
     </div>
   </section>
@@ -830,7 +914,7 @@ The information provided on this website should not be construed as professional
         <h4>Quick Links</h4>
         <a href="#services">Services We Provide</a>
         <a href="industries-we-serve.html">Industries We Serve</a>
-        <span class="footer-link" onclick="openModal('contactModal')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('contactModal');}">Book Appointment</span>
+        <span class="footer-link" onclick="openAppointment()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openAppointment();}">Book Appointment</span>
         <a href="utilities.html">Utilities</a>
         <a href="career_options.html">Career Options</a>
         <a href="knowledge-centre.html">Knowledge Centre</a>
@@ -856,40 +940,6 @@ The information provided on this website should not be construed as professional
   </footer>
 
   <!-- ── CONTACT MODAL ── -->
-  <div class="modal-overlay" id="contactModal" onclick="closeOnOverlay(event,'contactModal')">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('contactModal')" aria-label="Close">✕</button>
-      <div class="modal-eyebrow">Get In Touch</div>
-      <h3 class="modal-title">Book Appointment</h3>
-      <p class="modal-desc">Reach out to us directly using any of the options below, our team typically responds within one business day.</p>
-      <div class="contact-rows">
-        <a href="tel:+917828780780" class="contact-row">
-          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 16.9v2.8a1.9 1.9 0 0 1-2.1 1.9 18.6 18.6 0 0 1-8.1-2.9 18.3 18.3 0 0 1-5.6-5.6A18.6 18.6 0 0 1 2.8 4.9 1.9 1.9 0 0 1 4.7 2.8h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.3 1.8.7 2.6a1.9 1.9 0 0 1-.4 2l-1.2 1.2a15 15 0 0 0 5.6 5.6l1.2-1.2a1.9 1.9 0 0 1 2-.4c.8.4 1.7.6 2.6.7a1.9 1.9 0 0 1 1.6 2Z"/></svg></div>
-          <div>
-            <div class="contact-text-label">Call Us</div>
-            <div class="contact-text-value">+91 78287 80780</div>
-          </div>
-        </a>
-        <a href="https://wa.me/917828780780" target="_blank" rel="noopener" class="contact-row">
-          <div class="contact-icon" style="background:#25D366;border-color:#25D366;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" style="width:20px;height:20px;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          </div>
-          <div>
-            <div class="contact-text-label">WhatsApp</div>
-            <div class="contact-text-value">+91 78287 80780</div>
-          </div>
-        </a>
-        <a href="mailto:deepakbda@gmail.com" class="contact-row">
-          <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="1.6"/><path d="m2.6 6 9.4 6.6L21.4 6"/></svg></div>
-          <div>
-            <div class="contact-text-label">Email</div>
-            <div class="contact-text-value">deepakbda@gmail.com</div>
-          </div>
-        </a>
-      </div>
-    </div>
-  </div>
-
   <!-- ── SERVICE DETAIL MODAL ── -->
   <div class="modal-overlay" id="serviceModal" onclick="closeOnOverlay(event,'serviceModal')">
     <div class="modal-box">
@@ -925,7 +975,6 @@ The information provided on this website should not be construed as professional
         navDropdown.classList.remove('open');
         menuBtn.classList.remove('open');
         menuBtn.setAttribute('aria-expanded', false);
-        closeModal('contactModal');
         closeModal('serviceModal');
       }
     });
@@ -1083,6 +1132,135 @@ The information provided on this website should not be construed as professional
 <script>
   var yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
+</script>
+
+<!-- ═══════════════ APPOINTMENT POP-UP (same as Connect Us) ═══════════════ -->
+<dialog class="ap-dlg" id="apDialog" aria-labelledby="apTitle">
+  <div class="ap-box">
+    <button type="button" class="ap-close" id="apClose" aria-label="Close">&#10005;</button>
+    <h3 id="apTitle">Book an appointment</h3>
+    <p class="ap-sub">Fill in your details and we will call you to confirm a time.</p>
+
+    <form class="ap-form" id="apForm" novalidate>
+      <div class="ap-full">
+        <label for="apf_name">Full name *</label>
+        <input type="text" id="apf_name" autocomplete="name" maxlength="100" />
+      </div>
+      <div>
+        <label for="apf_mobile">Mobile number *</label>
+        <input type="tel" id="apf_mobile" autocomplete="tel-national" inputmode="numeric" maxlength="10" />
+      </div>
+      <div>
+        <label for="apf_email">Email ID *</label>
+        <input type="email" id="apf_email" autocomplete="email" maxlength="150" />
+      </div>
+      <div class="ap-full">
+        <label for="apf_date">Preferred date and time *</label>
+        <div class="ap-dt">
+          <input type="date" id="apf_date" aria-label="Preferred date" />
+          <select id="apf_time" aria-label="Preferred time">
+            <option value=""></option>
+            <option value="10">10 AM</option>
+            <option value="11">11 AM</option>
+            <option value="12">12 PM</option>
+            <option value="13">1 PM</option>
+            <option value="14">2 PM</option>
+            <option value="15">3 PM</option>
+            <option value="16">4 PM</option>
+            <option value="17">5 PM</option>
+            <option value="18">6 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="ap-full">
+        <label for="apf_msg">What is it about? *</label>
+        <textarea id="apf_msg" maxlength="1000"></textarea>
+      </div>
+      <div class="ap-full ap-msg" id="apMsg" role="alert"></div>
+      <div class="ap-full"><button type="submit" class="ap-submit" id="apSubmit">Request appointment</button></div>
+      <p class="ap-full ap-note">By submitting, you agree to our <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+    </form>
+
+    <div class="ap-or">Or reach us directly</div>
+    <a class="ap-link" href="tel:+917828780780">
+      <span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 16.9v2.8a1.9 1.9 0 0 1-2.1 1.9 18.6 18.6 0 0 1-8.1-2.9 18.3 18.3 0 0 1-5.6-5.6A18.6 18.6 0 0 1 2.8 4.9 1.9 1.9 0 0 1 4.7 2.8h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.3 1.8.7 2.6a1.9 1.9 0 0 1-.4 2l-1.2 1.2a15 15 0 0 0 5.6 5.6l1.2-1.2a1.9 1.9 0 0 1 2-.4c.8.4 1.7.6 2.6.7a1.9 1.9 0 0 1 1.6 2Z"/></svg></span>
+      <span><span class="ap-lbl">Call us</span><span class="ap-val">+91 78287 80780</span></span>
+    </a>
+    <a class="ap-link" href="mailto:deepakbda@gmail.com?subject=Appointment%20request">
+      <span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.6" y="4.4" width="18.8" height="15.2" rx="1.6"/><path d="m2.6 6 9.4 6.6L21.4 6"/></svg></span>
+      <span><span class="ap-lbl">Email us</span><span class="ap-val">deepakbda@gmail.com</span></span>
+    </a>
+    <a class="ap-link" href="https://wa.me/917828780780?text=Hello%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">
+      <span class="ap-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></span>
+      <span><span class="ap-lbl">WhatsApp</span><span class="ap-val">Message us on +91 78287 80780</span></span>
+    </a>
+  </div>
+</dialog>
+
+<script>
+  /* ── Appointment pop-up (same as Connect Us) ──
+     Requests go to the firm's Google Apps Script, which emails deepakbda@gmail.com. */
+  (function () {
+    const URL_ = 'https://script.google.com/macros/s/AKfycbzJYd36e5OtOaP3yR3pM-w1nP27GqndU-RymS9Qt79Ybc7ybOsz4QxwaJt4N7_VyQPueQ/exec';
+    const dlg = document.getElementById('apDialog');
+    const form = document.getElementById('apForm');
+    const msg = document.getElementById('apMsg');
+    const btn = document.getElementById('apSubmit');
+    const $ = id => document.getElementById(id);
+    const p2 = v => String(v).padStart(2, '0');
+
+    window.openAppointment = function () {
+      const n = new Date();
+      $('apf_date').min = n.getFullYear() + '-' + p2(n.getMonth() + 1) + '-' + p2(n.getDate());
+      if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    };
+    window.closeAppointment = function () {
+      if (dlg.open) { if (typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open'); }
+    };
+    $('apClose').addEventListener('click', window.closeAppointment);
+    dlg.addEventListener('click', e => { if (e.target === dlg) window.closeAppointment(); });
+
+    function status(text, kind) {
+      msg.textContent = text;
+      msg.className = 'ap-full ap-msg' + (text ? ' show ' + kind : '');
+    }
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      form.querySelectorAll('.ap-bad').forEach(el => el.classList.remove('ap-bad'));
+      status('', '');
+      const data = {
+        formType: 'appointment',
+        name: $('apf_name').value.trim().replace(/\s+/g, ' '),
+        mobile: $('apf_mobile').value.replace(/\D/g, ''),
+        email: $('apf_email').value.trim().toLowerCase(),
+        datetime: ($('apf_date').value && $('apf_time').value) ? $('apf_date').value + 'T' + $('apf_time').value + ':00' : '',
+        message: $('apf_msg').value.trim()
+      };
+      const fail = (id, text) => { $(id).classList.add('ap-bad'); $(id).focus(); status(text, 'err'); };
+      if (data.name.length < 2) return fail('apf_name', 'Please enter your full name.');
+      if (!/^[6-9]\d{9}$/.test(data.mobile)) return fail('apf_mobile', 'Please enter a valid 10-digit mobile number.');
+      if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(data.email)) return fail('apf_email', 'Please enter a valid email ID.');
+      if (!$('apf_date').value) return fail('apf_date', 'Please choose your preferred date.');
+      if (!$('apf_time').value) return fail('apf_time', 'Please choose your preferred time.');
+      if (new Date(data.datetime) < new Date()) return fail('apf_time', 'Please choose a date and time in the future.');
+      if (!data.message) return fail('apf_msg', 'Please tell us what it is about.');
+
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const res = await fetch(URL_, { method: 'POST', body: JSON.stringify(data) });
+        const out = JSON.parse(await res.text());
+        if (!out || out.status !== 'success') throw new Error('server');
+        form.reset();
+        status('Thank you, ' + data.name + '. We have received your request and will call you to confirm the appointment.', 'ok');
+        if (typeof gtag === 'function') gtag('event', 'appointment_request');
+      } catch (err) {
+        status('We could not send your request right now. Please call or WhatsApp us on +91 78287 80780.', 'err');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Request appointment';
+      }
+    });
+  })();
 </script>
 </body>
 </html>

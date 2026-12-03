@@ -1037,7 +1037,7 @@
   ══════════════════════════════ -->
   <div class="calc-panel" id="tool-compliance">
     <h2>Compliance Calendar</h2>
-    <p class="calc-sub">Comprehensive list of Compliances and Due Dates — FY 2025–26 | AY 2026–27</p>
+    <p class="calc-sub">Comprehensive list of Compliances and Due Dates — FY 2026–27 (April 2026 to March 2027)</p>
 
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
       <select id="cal-filter" onchange="renderCalendar(); renderRegularMonthly();" style="font-family:'Arial',sans-serif;font-size:13px;padding:9px 14px;border:1.5px solid var(--border);border-radius:6px;background:var(--cream);color:var(--text);">
@@ -1333,20 +1333,20 @@ function calcSIP() {
 }
 
 /* ══════════════════════════════════════
-   6. COMPLIANCE CALENDAR — FY 2025-26 / AY 2026-27
+   6. COMPLIANCE CALENDAR — FY 2026-27 (due dates from April 2026 to March 2027)
 ══════════════════════════════════════ */
 const COMPLIANCE = [
   // ── INCOME TAX RETURNS (ITR) ──
-  { month:'Jul', date:'31', cat:'itr',     desc:'ITR-1 & ITR-2 — Salary & Capital Gains income (Sec 139(1))' },
-  { month:'Aug', date:'31', cat:'itr',     desc:'ITR-3 & ITR-4 — Business income, Non-audit cases (Sec 139(1))' },
-  { month:'Sep', date:'30', cat:'audit',   desc:'Tax Audit Report — Form 3CA/3CB/3CD u/s 44AB (Sec 44AB)' },
+  { month:'Jul', date:'31', cat:'itr',     desc:'ITR-1 & ITR-2 — Salary & Capital Gains income, FY 2025-26 (Sec 139(1))' },
+  { month:'Aug', date:'31', cat:'itr',     desc:'ITR-3 & ITR-4 — Business income, Non-audit cases, FY 2025-26 (Sec 139(1))' },
+  { month:'Sep', date:'30', cat:'audit',   desc:'Tax Audit Report — Form 3CA/3CB/3CD u/s 44AB, FY 2025-26' },
   { month:'Sep', date:'30', cat:'audit',   desc:'Audit Report for specified professionals u/s 44ADA' },
-  { month:'Oct', date:'31', cat:'itr',     desc:'ITR-3 & ITR-4 — Business income, Audit cases (Sec 139(1))' },
-  { month:'Oct', date:'31', cat:'audit',   desc:'Transfer Pricing Report — Form 3CEB (Sec 92E)' },
-  { month:'Nov', date:'30', cat:'itr',     desc:'Transfer Pricing Cases — ITR filing (Sec 92E & 139(1))' },
-  { month:'Dec', date:'31', cat:'itr',     desc:'Belated Return u/s 139(4) — with late fee u/s 234F' },
-  { month:'Dec', date:'31', cat:'itr',     desc:'Revised Return u/s 139(5) — without late fee' },
-  { month:'Mar', date:'31', cat:'itr',     desc:'Revised Return u/s 139(5) — with late fee u/s 234F' },
+  { month:'Oct', date:'31', cat:'itr',     desc:'ITR-3 & ITR-4 — Business income, Audit cases, FY 2025-26 (Sec 139(1))' },
+  { month:'Oct', date:'31', cat:'audit',   desc:'Transfer Pricing Report — Form 3CEB (Sec 92E), FY 2025-26' },
+  { month:'Nov', date:'30', cat:'itr',     desc:'Transfer Pricing Cases — ITR filing, FY 2025-26 (Sec 92E & 139(1))' },
+  { month:'Dec', date:'31', cat:'itr',     desc:'Belated Return u/s 139(4), FY 2025-26 — with late fee u/s 234F' },
+  { month:'Dec', date:'31', cat:'itr',     desc:'Revised Return u/s 139(5), FY 2025-26 — without late fee' },
+  { month:'Mar', date:'31', cat:'itr',     desc:'Revised Return u/s 139(5), FY 2025-26 — with fee (1 Jan to 31 Mar)' },
   { month:'Mar', date:'31', cat:'itr',     desc:'Updated Return ITR-U u/s 139(8A) — within 48 months (last date 31 Mar 2031 for AY 2026-27)' },
 
   // ── ADVANCE TAX ──
@@ -1374,17 +1374,17 @@ const COMPLIANCE = [
   { month:'Apr', date:'30', cat:'tds',    desc:'TDS u/s 194IA, 194IB & 194M — within 30 days from end of month of deduction' },
 
   // ── TDS / TCS QUARTERLY RETURNS ──
-  { month:'Jul', date:'15', cat:'tds',    desc:'TCS Return — Q1 (Apr–Jun 2025)' },
-  { month:'Jul', date:'31', cat:'tds',    desc:'TDS Return — Q1 (Apr–Jun 2025): Forms 24Q / 26Q / 27Q' },
-  { month:'Oct', date:'15', cat:'tds',    desc:'TCS Return — Q2 (Jul–Sep 2025)' },
-  { month:'Oct', date:'31', cat:'tds',    desc:'TDS Return — Q2 (Jul–Sep 2025): Forms 24Q / 26Q / 27Q' },
-  { month:'Jan', date:'15', cat:'tds',    desc:'TCS Return — Q3 (Oct–Dec 2025)' },
-  { month:'Jan', date:'31', cat:'tds',    desc:'TDS Return — Q3 (Oct–Dec 2025): Forms 24Q / 26Q / 27Q' },
-  { month:'May', date:'15', cat:'tds',    desc:'TCS Return — Q4 (Jan–Mar 2026)' },
+  { month:'May', date:'15', cat:'tds',    desc:'TCS Return — Q4 (Jan–Mar 2026): Form 27EQ' },
   { month:'May', date:'31', cat:'tds',    desc:'TDS Return — Q4 (Jan–Mar 2026): Forms 24Q / 26Q / 27Q' },
+  { month:'Jul', date:'31', cat:'tds',    desc:'TDS Return — Q1 (Apr–Jun 2026): Forms 138 / 140 / 144 (Income-tax Act, 2025)' },
+  { month:'Jul', date:'31', cat:'tds',    desc:'TCS Return — Q1 (Apr–Jun 2026): Form 143 (Income-tax Act, 2025)' },
+  { month:'Oct', date:'31', cat:'tds',    desc:'TDS Return — Q2 (Jul–Sep 2026): Forms 138 / 140 / 144' },
+  { month:'Oct', date:'31', cat:'tds',    desc:'TCS Return — Q2 (Jul–Sep 2026): Form 143' },
+  { month:'Jan', date:'31', cat:'tds',    desc:'TDS Return — Q3 (Oct–Dec 2026): Forms 138 / 140 / 144' },
+  { month:'Jan', date:'31', cat:'tds',    desc:'TCS Return — Q3 (Oct–Dec 2026): Form 143' },
 
   // ── SFT / AIS ──
-  { month:'May', date:'31', cat:'other',   desc:'Statement of Financial Transactions (SFT) u/s 285BA — Form 61A' },
+  { month:'May', date:'31', cat:'other',   desc:'Statement of Financial Transactions (SFT) u/s 285BA — Form 61A, FY 2025-26' },
   { month:'Jun', date:'30', cat:'other',   desc:'SFT Correction Statement — within 30 days of defect notice' },
 
   // ── MCA / ROC — Private Limited Company ──
@@ -1643,7 +1643,7 @@ function downloadCompliancePDF() {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(10);
     doc.setTextColor(...MUTED);
-    doc.text('Comprehensive list of Compliances and Due Dates  |  FY 2025-26  |  AY 2026-27', margin, cursorY);
+    doc.text('Comprehensive list of Compliances and Due Dates  |  FY 2026-27 (April 2026 to March 2027)', margin, cursorY);
 
     cursorY += 16;
     doc.setFontSize(9.5);

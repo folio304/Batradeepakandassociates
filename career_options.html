@@ -892,8 +892,8 @@
         </div>
 
         <div class="form-group">
-          <label for="fld_ctc">Current CTC *</label>
-          <input type="text" id="fld_ctc" name="ctc" required />
+          <label for="fld_ctc">Current CTC (optional)</label>
+          <input type="text" id="fld_ctc" name="ctc" />
         </div>
 
         <div class="form-group">
@@ -904,6 +904,7 @@
         <div id="formStatus" class="form-status"></div>
 
         <button type="submit" class="submit-btn" id="submitBtn">Submit Application</button>
+        <p style="font-size:11.5px;color:var(--ink-3);margin-top:10px;line-height:1.5;">By submitting, you agree to our <a href="privacy-policy.html" target="_blank" rel="noopener" style="color:var(--accent);">Privacy Policy</a>.</p>
       </form>
 
       <div class="popup-note">
@@ -1021,7 +1022,6 @@
     if (!qualificationEl.value.trim()) { qualificationEl.classList.add('field-error'); setFormStatus('Please enter your qualification.', 'error'); qualificationEl.focus(); return; }
     if (!roleEl.value) { roleEl.classList.add('field-error'); setFormStatus('Please select the job role.', 'error'); roleEl.focus(); return; }
     if (experienceEl.value === '' || Number(experienceEl.value) < 0) { experienceEl.classList.add('field-error'); setFormStatus('Please enter your work experience in years.', 'error'); experienceEl.focus(); return; }
-    if (!ctcEl.value.trim()) { ctcEl.classList.add('field-error'); setFormStatus('Please enter your current estimated CTC.', 'error'); ctcEl.focus(); return; }
 
     const file = resumeEl.files[0];
     if (!file) { resumeEl.classList.add('field-error'); setFormStatus('Please upload your resume.', 'error'); resumeEl.focus(); return; }
@@ -1048,7 +1048,7 @@
         qualification: qualificationEl.value.trim(),
         jobRole: roleEl.value,
         experience: experienceEl.value,
-        ctc: ctcEl.value.trim(),
+        ctc: ctcEl.value.trim() || 'Nil',
         resumeFileName: file.name,
         resumeMimeType: file.type,
         resumeBase64: resumeBase64
